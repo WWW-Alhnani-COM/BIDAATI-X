@@ -7,7 +7,7 @@ type LoginPageProps = {
   onSubmit: () => void;
 };
 
-export default function LoginPage({ onBack, onSubmit }: LoginPageProps) {
+export default function LoginPage({ onBack, onRegister, onSubmit }: LoginPageProps) {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
