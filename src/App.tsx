@@ -2,10 +2,10 @@ import { useState } from 'react';
 import LoginPage from './LoginPage';
 import RegisterPage from './RegisterPage';
 import {
-  ArrowLeft, ArrowUpLeft, BarChart3, Boxes, Check, ChevronDown, ChevronLeft, Building2,
-  CircleHelp, ClipboardList, CreditCard, LayoutDashboard, Menu, Package,
-  Search, ShieldCheck, ShoppingBag, ShoppingCart, Store, Truck, Users, X,
-  Zap, Wallet, Warehouse, Globe2, Sparkles, TrendingUp, Clock3
+  ArrowLeft, ArrowUpLeft, BarChart3, Boxes, Check, ChevronDown, ChevronLeft,
+  ClipboardList, CreditCard, LayoutDashboard, Menu, Package,
+  ShieldCheck, ShoppingBag, ShoppingCart, Store, Truck, Users, X,
+  Zap, Wallet, Warehouse, Globe2, Sparkles, TrendingUp
 } from 'lucide-react';
 
 type View = 'home' | 'wholesale' | 'retail' | 'dashboard' | 'about' | 'login' | 'register';
