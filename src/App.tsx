@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import LoginPage from './LoginPage';
 import {
   ArrowLeft, ArrowUpLeft, BarChart3, Boxes, Check, ChevronDown, ChevronLeft,
   CircleHelp, ClipboardList, CreditCard, LayoutDashboard, Menu, Package,
@@ -6,7 +7,7 @@ import {
   Zap, Wallet, Warehouse, Globe2, Sparkles, TrendingUp, Clock3
 } from 'lucide-react';
 
-type View = 'home' | 'wholesale' | 'retail' | 'dashboard' | 'about';
+type View = 'home' | 'wholesale' | 'retail' | 'dashboard' | 'about' | 'login';
 
 const products = [
   { name: 'قهوة عربية فاخرة', category: 'مواد غذائية', price: '18,500', unit: 'للكرتون', tag: 'الأكثر طلباً', color: 'sand', initials: 'ق' },
@@ -48,11 +49,13 @@ function App() {
         </nav>
         <div className="header-actions">
           <button className="search-trigger" onClick={() => document.getElementById('market-search')?.focus()}><Search size={17} /><span>ابحث عن منتج أو متجر</span><kbd>⌘ K</kbd></button>
-          <button className="login-link" onClick={() => notify('سيتم تفعيل تسجيل الدخول ضمن مرحلة ربط الخدمات الخلفية.')}>تسجيل الدخول</button>
+          <button className="login-link" onClick={() => navigate('login')}>تسجيل الدخول</button>
           <button className="button button-primary button-small" onClick={() => notify('سيتم فتح نموذج تسجيل التاجر في المرحلة التالية.')}>ابدأ تجارتك <ArrowLeft size={15}/></button>
         </div>
       </div>
     </header>
+
+    {view === 'login' && <LoginPage onBack={() => navigate('home')} onSubmit={() => notify('واجهة تسجيل الدخول جاهزة، وسيتم تفعيل الدخول بعد ربط خدمة المصادقة.')} />}
 
     {view === 'home' && <main>
       <section className="hero section-wrap">
