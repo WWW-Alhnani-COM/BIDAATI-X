@@ -248,3 +248,25 @@ body, .workspace-main { background: #FFFFFF; color: #111111; }
 .nav-link.active:after, .eyebrow-dot, .activity-dot { background: #D11A32; }
 .site-header, .inner-hero, .path-card, .product-card, .store-card, .workspace-main, .trust-strip { background-color: #FFFFFF; }
 .site-footer, .feature-band, .about-hero, .workspace-sidebar, .dashboard-preview { background-color: #111111; }
+
+
+/* Contrast fix: brand-red foreground on black controls */
+.button-secondary,
+.filter-button,
+.mobile-menu {
+  color: var(--bx-red) !important;
+}
+.market-search,
+.market-search svg,
+.market-search input {
+  color: var(--bx-red);
+}
+.market-search input::placeholder {
+  color: #b86a76;
+  opacity: 1;
+}
+.button-secondary svg,
+.filter-button svg,
+.mobile-menu svg {
+  color: currentColor;
+}
