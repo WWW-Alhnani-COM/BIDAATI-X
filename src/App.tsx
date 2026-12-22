@@ -98,7 +98,7 @@ function App() {
     <article className="info-card"><span><Store/></span><h3>إدارة التجزئة</h3><p>أدوات تساعد المتاجر على تنظيم المشتريات والمخزون والمبيعات وإدارة العلاقة مع العملاء.</p></article>
     <article className="info-card"><span><ShoppingBag/></span><h3>تجربة العملاء</h3><p>مسار واضح لاستكشاف متاجر التجزئة والتعرف على المنتجات وإدارة الطلبات عبر المتجر.</p></article>
   </div>
-</section></section>
+</section>
 
       <section className="section-wrap cta-section"><div className="cta-card"><div><span className="eyebrow eyebrow-light">ابدأ من هنا</span><h2>خلّ تجارتك تتحرك<br/>بخطوة أذكى.</h2><p>اختر دورك واكتشف كيف تساعدك بضاعتي إكس في إدارة تجارتك.</p></div><div className="cta-actions"><button className="button button-white" onClick={() => navigate('wholesale')}>أنا تاجر جملة <ArrowLeft size={16}/></button><button className="button button-outline-white" onClick={() => navigate('retail')}>أنا تاجر تجزئة <ArrowLeft size={16}/></button></div><div className="cta-decoration">BX</div></div></section>
     </main>}
