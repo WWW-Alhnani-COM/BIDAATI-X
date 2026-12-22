@@ -2,7 +2,7 @@ import { useState } from 'react';
 import LoginPage from './LoginPage';
 import RegisterPage from './RegisterPage';
 import {
-  ArrowLeft, ArrowUpLeft, BarChart3, Boxes, Check, ChevronDown, ChevronLeft,
+  ArrowLeft, ArrowUpLeft, BarChart3, Boxes, Check, ChevronLeft,
   ClipboardList, CreditCard, LayoutDashboard, Menu, Package,
   ShieldCheck, ShoppingBag, ShoppingCart, Store, Truck, Users, X,
   Zap, Wallet, Warehouse, Globe2, Sparkles, TrendingUp
@@ -26,7 +26,6 @@ function Brand({ light = false }: { light?: boolean }) {
 function App() {
   const [view, setView] = useState<View>('home');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeRole, setActiveRole] = useState<'wholesale' | 'retail' | 'customer'>('retail');
   const [notice, setNotice] = useState('');
 
   const navigate = (next: View) => { setView(next); setMobileOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
