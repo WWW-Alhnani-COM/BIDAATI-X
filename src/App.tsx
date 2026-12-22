@@ -66,13 +66,18 @@ function App() {
         </div>
         <div className="hero-visual">
           <div className="visual-orbit orbit-one"></div><div className="visual-orbit orbit-two"></div>
-          <div className="dashboard-preview">
-            <div className="preview-top"><div><span className="preview-dot"></span><span className="preview-dot"></span><span className="preview-dot"></span></div><small>نظرة عامة على تجارتك</small><b>لوحة التحكم</b></div>
-            <div className="preview-welcome"><div><small>مرحباً بعودتك</small><strong>إليك ملخص نشاطك اليوم</strong></div><span className="preview-date">اليوم، ٢٢ ديسمبر</span></div>
-            <div className="preview-stats"><div><span><Wallet size={16}/></span><small>إجمالي المبيعات</small><b>٢٤,٨٥٠ <i>ر.س</i></b><em><TrendingUp size={12}/> ١٢.٥٪</em></div><div><span className="stat-icon-orange"><ShoppingBag size={16}/></span><small>الطلبات الجديدة</small><b>١٢٨</b><em><TrendingUp size={12}/> ٨.٢٪</em></div></div>
-            <div className="preview-chart"><div className="chart-heading"><b>حركة المبيعات</b><small>آخر ٧ أيام <ChevronDown size={12}/></small></div><div className="chart-bars">{[38,55,43,72,58,88,66,96,74,83,61,92].map((h,i)=><span key={i} style={{height: h+'%'}} className={i===7?'bar-highlight':''}></span>)}</div><div className="chart-labels"><small>السبت</small><small>الإثنين</small><small>الأربعاء</small><small>الجمعة</small></div></div>
+          <div className="dashboard-preview public-flow-preview">
+            <div className="preview-top"><div><span className="preview-dot"></span><span className="preview-dot"></span><span className="preview-dot"></span></div><small>مسارات العمل</small><b>منظومة بضاعتي إكس</b></div>
+            <div className="public-flow">
+              <div className="public-flow-item"><span><Warehouse size={20}/></span><div><b>تاجر الجملة</b><small>توريد وعروض كميات</small></div></div>
+              <div className="public-flow-connector"><span></span><small>طلبات توريد</small></div>
+              <div className="public-flow-item"><span><Store size={20}/></span><div><b>تاجر التجزئة</b><small>مشتريات ومخزون ومبيعات</small></div></div>
+              <div className="public-flow-connector"><span></span><small>متجر وطلبات</small></div>
+              <div className="public-flow-item"><span><ShoppingBag size={20}/></span><div><b>العميل</b><small>استكشاف وشراء من المتاجر</small></div></div>
+            </div>
+            <div className="public-flow-footer"><ShieldCheck size={16}/> صلاحيات ومسارات واضحة لكل طرف</div>
           </div>
-          <div className="floating-card floating-order"><span className="floating-icon"><Package size={17}/></span><div><small>طلب شراء جديد</small><b>#BX-2084</b></div><span className="status-pill">جديد</span></div>
+          <div className="floating-card floating-order"><span className="floating-icon"><Package size={17}/></span><div><small>مسار المورد</small><b>توريد منظم</b></div><span className="status-pill">جملة</span></div>
           <div className="floating-card floating-sync"><span className="sync-check"><Check size={15}/></span><div><b>كل عملياتك مترابطة</b><small>المخزون والحسابات والطلبات</small></div></div>
           <div className="hero-stamp"><span>تجارة</span><b>بلا<br/>تعقيد.</b><ArrowUpLeft size={17}/></div>
         </div>
