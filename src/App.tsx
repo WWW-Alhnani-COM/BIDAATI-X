@@ -27,6 +27,7 @@ function App() {
   const [view, setView] = useState<View>('home');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notice, setNotice] = useState('');
+  const [workspaceRole, setWorkspaceRole] = useState<'wholesale' | 'retail' | 'customer'>('wholesale');
 
   const navigate = (next: View) => { setView(next); setMobileOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const notify = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(''), 2600); };
@@ -103,6 +104,51 @@ function App() {
     <article className="info-card"><span><ShoppingBag/></span><h3>تجربة العملاء</h3><p>مسار واضح لاستكشاف متاجر التجزئة والتعرف على المنتجات وإدارة الطلبات عبر المتجر.</p></article>
   </div>
 </section>
+
+      <section className="section-wrap workspace-showcase section-block" id="merchant-workspace">
+        <div className="section-heading workspace-showcase-heading">
+          <div><span className="eyebrow">MERCHANT WORKSPACE</span><h2>مساحة إدارة <em>تجارتك.</em></h2></div>
+          <p>اختر نوع نشاطك لمعاينة تجربة لوحة التحكم المناسبة، والتعرف على الأدوات التي تساعدك في إدارة أعمالك.</p>
+        </div>
+        <div className="workspace-showcase-toolbar">
+          <span className="prototype-label"><span></span> نموذج واجهة أولي</span>
+          <div className="workspace-role-switch" role="group" aria-label="اختر نوع الحساب لمعاينة لوحة التحكم">
+            <button className={workspaceRole === 'wholesale' ? 'active' : ''} onClick={() => setWorkspaceRole('wholesale')}><Warehouse size={16}/> تاجر جملة</button>
+            <button className={workspaceRole === 'retail' ? 'active' : ''} onClick={() => setWorkspaceRole('retail')}><Store size={16}/> تاجر تجزئة</button>
+            <button className={workspaceRole === 'customer' ? 'active' : ''} onClick={() => setWorkspaceRole('customer')}><ShoppingBag size={16}/> عميل</button>
+          </div>
+        </div>
+        <div className="workspace-demo-frame">
+          <aside className="workspace-demo-sidebar">
+            <div className="workspace-demo-brand"><Brand/><span className="workspace-demo-brand-rule"></span></div>
+            <span className="workspace-demo-menu-title">القائمة الرئيسية</span>
+            <nav aria-label="قائمة نموذج لوحة التحكم">
+              <div className="workspace-demo-nav active"><LayoutDashboard size={17}/> نظرة عامة</div>
+              <div className="workspace-demo-nav"><Package size={17}/> المنتجات</div>
+              <div className="workspace-demo-nav"><ClipboardList size={17}/> طلبات التجار</div>
+              <div className="workspace-demo-nav"><CreditCard size={17}/> المبيعات والفواتير</div>
+              <div className="workspace-demo-nav"><Warehouse size={17}/> المخزون والمستودعات</div>
+              <div className="workspace-demo-nav"><Truck size={17}/> الموردون</div>
+              <div className="workspace-demo-nav"><BarChart3 size={17}/> الحسابات والتقارير</div>
+            </nav>
+            <div className="workspace-demo-sidebar-note"><ShieldCheck size={16}/><span>صلاحيات تناسب نوع حسابك</span></div>
+          </aside>
+          <div className="workspace-demo-main">
+            <div className="workspace-demo-topbar"><span>BIDAATI X / WORKSPACE</span><span className="workspace-demo-date">الثلاثاء، ٢٢ ديسمبر ٢٠٢٦</span></div>
+            <div className="workspace-demo-welcome">
+              <div><span className="eyebrow">مساحة العمل الخاصة بك</span><h3>مرحباً بك في بضاعتي إكس</h3><p>{workspaceRole === 'wholesale' ? 'نظّم عمليات التوريد، وتابع طلبات التجار، وأدر منتجاتك ومخزونك من مساحة واحدة.' : workspaceRole === 'retail' ? 'تابع مشتريات متجرك ومبيعاتك ومخزونك، وادِر علاقتك بالموردين والعملاء.' : 'استكشف متاجر التجزئة، وتابع طلباتك، واحتفظ بتجربة تسوق منظمة في مكان واحد.'}</p></div>
+              <span className="workspace-demo-role">{workspaceRole === 'wholesale' ? 'تاجر جملة' : workspaceRole === 'retail' ? 'تاجر تجزئة' : 'عميل'}</span>
+            </div>
+            <div className="workspace-demo-content-grid">
+              <article className="workspace-demo-panel workspace-demo-focus"><span className="workspace-demo-panel-icon"><{workspaceRole === 'wholesale' ? 'Warehouse' : workspaceRole === 'retail' ? 'Store' : 'ShoppingBag'} size={20}/></span><small>مساحة مخصصة لك</small><h4>{workspaceRole === 'wholesale' ? 'إدارة التوريد والطلبات' : workspaceRole === 'retail' ? 'إدارة المتجر والمبيعات' : 'تجربة تسوق منظمة'}</h4><p>{workspaceRole === 'wholesale' ? 'إدارة المنتجات وعروض الكميات ومتابعة طلبات تجار التجزئة.' : workspaceRole === 'retail' ? 'تنظيم المنتجات والمخزون والفواتير ومتابعة المشتريات.' : 'الوصول إلى متاجر التجزئة واستعراض المنتجات ومتابعة الطلبات.'}</p></article>
+              <article className="workspace-demo-panel"><span className="workspace-demo-panel-icon"><ClipboardList size={19}/></span><small>إدارة العمليات</small><h4>كل خطوة واضحة</h4><p>مسارات منظمة للطلبات والفواتير والتعاملات اليومية.</p></article>
+              <article className="workspace-demo-panel"><span className="workspace-demo-panel-icon"><Boxes size={19}/></span><small>تنظيم البيانات</small><h4>بيانات مترابطة</h4><p>عرض المعلومات المرتبطة بنوع الحساب والصلاحيات الممنوحة.</p></article>
+              <article className="workspace-demo-panel"><span className="workspace-demo-panel-icon"><BarChart3 size={19}/></span><small>رؤية ومتابعة</small><h4>قرارات أوضح</h4><p>أدوات وتقارير تساعد على متابعة النشاط بحسب دورك.</p></article>
+            </div>
+            <div className="workspace-demo-footnote"><ShieldCheck size={15}/> هذه معاينة تعريفية وليست لوحة تشغيل أو بيانات حساب حقيقية.</div>
+          </div>
+        </div>
+      </section>
 
       <section className="section-wrap cta-section"><div className="cta-card"><div><span className="eyebrow eyebrow-light">ابدأ من هنا</span><h2>خلّ تجارتك تتحرك<br/>بخطوة أذكى.</h2><p>اختر دورك واكتشف كيف تساعدك بضاعتي إكس في إدارة تجارتك.</p></div><div className="cta-actions"><button className="button button-white" onClick={() => navigate('wholesale')}>أنا تاجر جملة <ArrowLeft size={16}/></button><button className="button button-outline-white" onClick={() => navigate('retail')}>أنا تاجر تجزئة <ArrowLeft size={16}/></button></div><div className="cta-decoration">BX</div></div></section>
     </main>}
