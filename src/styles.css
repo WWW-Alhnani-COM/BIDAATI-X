@@ -32,3 +32,16 @@
   .info-cta { align-items: stretch; flex-direction: column; padding: 22px; }
   .info-cta .button { align-self: flex-start; }
 }
+
+.public-flow-preview { padding: 20px 22px; }
+.public-flow { display: grid; gap: 8px; padding: 18px 0 12px; }
+.public-flow-item { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.1); border-radius: 11px; background: rgba(255,255,255,.045); }
+.public-flow-item > span { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; background: rgba(209,26,50,.18); color: #D11A32; }
+.public-flow-item b, .public-flow-item small { display: block; }
+.public-flow-item b { color: #FFFFFF; font-size: 12px; }
+.public-flow-item small { margin-top: 3px; color: #bcbcbc; font-size: 9px; }
+.public-flow-connector { display: flex; align-items: center; gap: 8px; padding-inline-start: 29px; color: #D11A32; }
+.public-flow-connector span { width: 1px; height: 12px; background: #D11A32; }
+.public-flow-connector small { color: #a8a8a8; font-size: 8px; }
+.public-flow-footer { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); color: #d8d8d8; font-size: 9px; }
+.public-flow-footer svg { color: #D11A32; }
