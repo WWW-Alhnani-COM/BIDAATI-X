@@ -31,6 +31,7 @@ function App() {
 
   const navigate = (next: View) => { setView(next); setMobileOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const notify = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(''), 2600); };
+  const WorkspaceRoleIcon = workspaceRole === 'wholesale' ? Warehouse : workspaceRole === 'retail' ? Store : ShoppingBag;
 
   return <div className="app-shell">
     <div className="announcement"><Sparkles size={14} /> منظومة تجارية واحدة — من المورد إلى المتجر إلى العميل <span>اكتشف بضاعتي إكس</span></div>
@@ -140,7 +141,7 @@ function App() {
               <span className="workspace-demo-role">{workspaceRole === 'wholesale' ? 'تاجر جملة' : workspaceRole === 'retail' ? 'تاجر تجزئة' : 'عميل'}</span>
             </div>
             <div className="workspace-demo-content-grid">
-              <article className="workspace-demo-panel workspace-demo-focus"><span className="workspace-demo-panel-icon"><{workspaceRole === 'wholesale' ? 'Warehouse' : workspaceRole === 'retail' ? 'Store' : 'ShoppingBag'} size={20}/></span><small>مساحة مخصصة لك</small><h4>{workspaceRole === 'wholesale' ? 'إدارة التوريد والطلبات' : workspaceRole === 'retail' ? 'إدارة المتجر والمبيعات' : 'تجربة تسوق منظمة'}</h4><p>{workspaceRole === 'wholesale' ? 'إدارة المنتجات وعروض الكميات ومتابعة طلبات تجار التجزئة.' : workspaceRole === 'retail' ? 'تنظيم المنتجات والمخزون والفواتير ومتابعة المشتريات.' : 'الوصول إلى متاجر التجزئة واستعراض المنتجات ومتابعة الطلبات.'}</p></article>
+              <article className="workspace-demo-panel workspace-demo-focus"><span className="workspace-demo-panel-icon"><WorkspaceRoleIcon size={20}/></span><small>مساحة مخصصة لك</small><h4>{workspaceRole === 'wholesale' ? 'إدارة التوريد والطلبات' : workspaceRole === 'retail' ? 'إدارة المتجر والمبيعات' : 'تجربة تسوق منظمة'}</h4><p>{workspaceRole === 'wholesale' ? 'إدارة المنتجات وعروض الكميات ومتابعة طلبات تجار التجزئة.' : workspaceRole === 'retail' ? 'تنظيم المنتجات والمخزون والفواتير ومتابعة المشتريات.' : 'الوصول إلى متاجر التجزئة واستعراض المنتجات ومتابعة الطلبات.'}</p></article>
               <article className="workspace-demo-panel"><span className="workspace-demo-panel-icon"><ClipboardList size={19}/></span><small>إدارة العمليات</small><h4>كل خطوة واضحة</h4><p>مسارات منظمة للطلبات والفواتير والتعاملات اليومية.</p></article>
               <article className="workspace-demo-panel"><span className="workspace-demo-panel-icon"><Boxes size={19}/></span><small>تنظيم البيانات</small><h4>بيانات مترابطة</h4><p>عرض المعلومات المرتبطة بنوع الحساب والصلاحيات الممنوحة.</p></article>
               <article className="workspace-demo-panel"><span className="workspace-demo-panel-icon"><BarChart3 size={19}/></span><small>رؤية ومتابعة</small><h4>قرارات أوضح</h4><p>أدوات وتقارير تساعد على متابعة النشاط بحسب دورك.</p></article>
