@@ -45,3 +45,75 @@
 .public-flow-connector small { color: #a8a8a8; font-size: 8px; }
 .public-flow-footer { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); color: #d8d8d8; font-size: 9px; }
 .public-flow-footer svg { color: #D11A32; }
+
+
+/* Interactive public preview of the merchant workspace. */
+.workspace-showcase { padding-block: 72px 80px; }
+.workspace-showcase-heading { margin-bottom: 30px; }
+.workspace-showcase-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+.prototype-label { display: inline-flex; align-items: center; gap: 8px; color: #777777; font-size: 11px; white-space: nowrap; }
+.prototype-label > span { width: 7px; height: 7px; border-radius: 50%; background: #D11A32; box-shadow: 0 0 0 4px rgba(209,26,50,.1); }
+.workspace-role-switch { display: flex; flex-wrap: wrap; gap: 7px; padding: 5px; border: 1px solid #e7e7e9; border-radius: 12px; background: #f7f7f8; }
+.workspace-role-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px; padding: 0 15px; border: 0; border-radius: 8px; background: transparent; color: #555555; font: inherit; font-size: 12px; cursor: pointer; transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
+.workspace-role-switch button:hover { color: #D11A32; }
+.workspace-role-switch button.active { background: #111111; color: #FFFFFF; box-shadow: 0 3px 10px rgba(17,17,17,.12); }
+.workspace-role-switch button.active svg { color: #D11A32; }
+.workspace-demo-frame { display: grid; grid-template-columns: 245px minmax(0,1fr); direction: rtl; min-height: 510px; overflow: hidden; border: 1px solid #e4e4e7; border-radius: 17px; background: #f6f6f7; box-shadow: 0 18px 50px rgba(17,17,17,.07); }
+.workspace-demo-sidebar { display: flex; flex-direction: column; padding: 24px 17px 18px; background: #111111; color: #FFFFFF; }
+.workspace-demo-brand { display: flex; align-items: center; justify-content: space-between; padding: 0 5px 23px; border-bottom: 1px solid rgba(255,255,255,.11); }
+.workspace-demo-brand .brand-word b { color: #FFFFFF; }
+.workspace-demo-brand .brand-word small { color: #bdbdbd; }
+.workspace-demo-brand .brand-mark { transform: scale(.86); transform-origin: right center; }
+.workspace-demo-brand-rule { display: none; }
+.workspace-demo-menu-title { display: block; margin: 25px 9px 12px; color: #999999; font-size: 10px; }
+.workspace-demo-sidebar nav { display: grid; gap: 5px; }
+.workspace-demo-nav { display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 0 11px; border-radius: 8px; color: #c7c7c7; font-size: 11px; }
+.workspace-demo-nav svg { flex: 0 0 auto; color: #999999; }
+.workspace-demo-nav.active { background: rgba(209,26,50,.16); color: #FFFFFF; box-shadow: inset -2px 0 #D11A32; }
+.workspace-demo-nav.active svg { color: #D11A32; }
+.workspace-demo-sidebar-note { display: flex; align-items: center; gap: 8px; margin-top: auto; padding: 13px 9px 0; border-top: 1px solid rgba(255,255,255,.1); color: #bcbcbc; font-size: 9px; }
+.workspace-demo-sidebar-note svg { color: #D11A32; }
+.workspace-demo-main { min-width: 0; padding: 22px 25px 20px; }
+.workspace-demo-topbar { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid #e6e6e8; color: #777777; font-size: 9px; letter-spacing: .04em; }
+.workspace-demo-date { color: #777777; letter-spacing: 0; }
+.workspace-demo-welcome { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 26px 0 22px; }
+.workspace-demo-welcome .eyebrow { font-size: 9px; }
+.workspace-demo-welcome h3 { margin: 8px 0 7px; color: #111111; font-size: clamp(19px,2.2vw,25px); }
+.workspace-demo-welcome p { max-width: 590px; margin: 0; color: #777777; font-size: 11px; line-height: 1.9; }
+.workspace-demo-role { flex: 0 0 auto; padding: 8px 12px; border: 1px solid rgba(209,26,50,.2); border-radius: 8px; background: rgba(209,26,50,.06); color: #D11A32; font-size: 10px; }
+.workspace-demo-content-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.workspace-demo-panel { min-height: 150px; padding: 17px; border: 1px solid #e8e8eb; border-radius: 11px; background: #FFFFFF; }
+.workspace-demo-panel-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9px; background: rgba(209,26,50,.08); color: #D11A32; }
+.workspace-demo-panel small { display: block; margin-top: 13px; color: #999999; font-size: 9px; }
+.workspace-demo-panel h4 { margin: 5px 0 6px; color: #111111; font-size: 13px; }
+.workspace-demo-panel p { margin: 0; color: #777777; font-size: 10px; line-height: 1.8; }
+.workspace-demo-focus { background: #fff; border-color: rgba(209,26,50,.25); }
+.workspace-demo-footnote { display: flex; align-items: center; gap: 7px; margin-top: 15px; color: #888888; font-size: 9px; }
+.workspace-demo-footnote svg { color: #D11A32; }
+@media (max-width: 800px) {
+  .workspace-demo-frame { grid-template-columns: 195px minmax(0,1fr); }
+  .workspace-demo-sidebar { padding-inline: 12px; }
+  .workspace-demo-main { padding-inline: 17px; }
+  .workspace-demo-nav { gap: 8px; padding-inline: 8px; font-size: 10px; }
+  .workspace-demo-brand .brand-word b { font-size: 11px; }
+}
+@media (max-width: 600px) {
+  .workspace-showcase { padding-block: 48px 55px; }
+  .workspace-showcase-toolbar { align-items: flex-start; flex-direction: column; }
+  .workspace-role-switch { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; }
+  .workspace-role-switch button { padding-inline: 7px; font-size: 10px; }
+  .workspace-role-switch button svg { width: 14px; }
+  .workspace-demo-frame { grid-template-columns: 1fr; }
+  .workspace-demo-sidebar { padding: 13px 14px; }
+  .workspace-demo-brand { padding-bottom: 10px; border: 0; }
+  .workspace-demo-menu-title, .workspace-demo-sidebar nav, .workspace-demo-sidebar-note { display: none; }
+  .workspace-demo-main { padding: 15px 13px; }
+  .workspace-demo-topbar { font-size: 8px; }
+  .workspace-demo-welcome { padding: 19px 0 16px; }
+  .workspace-demo-welcome p { font-size: 10px; }
+  .workspace-demo-role { padding: 7px 8px; font-size: 9px; }
+  .workspace-demo-content-grid { gap: 8px; }
+  .workspace-demo-panel { min-height: 150px; padding: 12px; }
+  .workspace-demo-panel h4 { font-size: 11px; }
+  .workspace-demo-panel p { font-size: 9px; }
+}
