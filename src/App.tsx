@@ -2,7 +2,7 @@ import { useState } from 'react';
 import LoginPage from './LoginPage';
 import RegisterPage from './RegisterPage';
 import {
-  ArrowLeft, ArrowUpLeft, BarChart3, Boxes, Check, ChevronDown, ChevronLeft,
+  ArrowLeft, ArrowUpLeft, BarChart3, Boxes, Check, ChevronDown, ChevronLeft, Building2,
   CircleHelp, ClipboardList, CreditCard, LayoutDashboard, Menu, Package,
   Search, ShieldCheck, ShoppingBag, ShoppingCart, Store, Truck, Users, X,
   Zap, Wallet, Warehouse, Globe2, Sparkles, TrendingUp, Clock3
@@ -10,15 +10,9 @@ import {
 
 type View = 'home' | 'wholesale' | 'retail' | 'dashboard' | 'about' | 'login' | 'register';
 
-const products = [
-  { name: 'قهوة عربية فاخرة', category: 'مواد غذائية', price: '18,500', unit: 'للكرتون', tag: 'الأكثر طلباً', color: 'sand', initials: 'ق' },
-  { name: 'منظفات متعددة الاستخدام', category: 'منظفات', price: '12,000', unit: 'للكرتون', tag: 'سعر جملة', color: 'mint', initials: 'م' },
-  { name: 'مستلزمات منزلية', category: 'أدوات منزلية', price: '7,800', unit: 'للوحدة', tag: 'عرض مورد', color: 'lavender', initials: 'ب' },
-];
-
 const navItems: { id: View; label: string }[] = [
   { id: 'home', label: 'الرئيسية' }, { id: 'wholesale', label: 'سوق الجملة' },
-  { id: 'retail', label: 'متاجر التجزئة' }, { id: 'dashboard', label: 'لوحة التاجر' },
+  { id: 'retail', label: 'متاجر التجزئة' }, { id: 'dashboard', label: 'منظومة الإدارة' },
   { id: 'about', label: 'عن المنصة' },
 ];
 
@@ -32,7 +26,6 @@ function Brand({ light = false }: { light?: boolean }) {
 function App() {
   const [view, setView] = useState<View>('home');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [query, setQuery] = useState('');
   const [activeRole, setActiveRole] = useState<'wholesale' | 'retail' | 'customer'>('retail');
   const [notice, setNotice] = useState('');
 
@@ -49,7 +42,6 @@ function App() {
           {navItems.map(item => <button key={item.id} className={view === item.id ? 'nav-link active' : 'nav-link'} onClick={() => navigate(item.id)}>{item.label}</button>)}
         </nav>
         <div className="header-actions">
-          <button className="search-trigger" onClick={() => document.getElementById('market-search')?.focus()}><Search size={17} /><span>ابحث عن منتج أو متجر</span><kbd>⌘ K</kbd></button>
           <button className="login-link" onClick={() => navigate('login')}>تسجيل الدخول</button>
           <button className="button button-primary button-small" onClick={() => navigate('register')}>إنشاء حساب <ArrowLeft size={15}/></button>
         </div>
@@ -99,20 +91,65 @@ function App() {
 
       <section className="feature-band"><div className="section-wrap feature-layout"><div><span className="eyebrow eyebrow-light">أكثر من مجرد متجر</span><h2>منظومة واحدة.<br/><em>صورة أوضح لأعمالك.</em></h2><p>اربط عمليات الشراء والبيع والمخزون والحسابات في تجربة مصممة لتناسب واقع التجارة.</p><button className="button button-white" onClick={() => navigate('about')}>تعرف على المنصة <ArrowLeft size={16}/></button></div><div className="feature-grid"><div><span><ClipboardList/></span><b>عمليات مترابطة</b><small>من الطلب حتى الفاتورة والتسليم.</small></div><div><span><Wallet/></span><b>إدارة مالية</b><small>متابعة الأرصدة والتحصيلات.</small></div><div><span><Warehouse/></span><b>مخزون منظم</b><small>فروع ومستودعات وحركات واضحة.</small></div><div><span><Users/></span><b>صلاحيات مرنة</b><small>كل عضو يرى ما يحتاجه فقط.</small></div></div></div></section>
 
-      <section className="section-wrap market-section section-block"><div className="section-heading"><div><span className="eyebrow">من سوق الجملة</span><h2>اكتشف منتجات <em>الموردين.</em></h2></div><button className="text-link" onClick={() => navigate('wholesale')}>عرض السوق <ArrowLeft size={16}/></button></div><div className="product-grid">{products.map((p,i)=><article className="product-card" key={p.name}><div className={`product-visual ${p.color}`}><span className="product-tag">{p.tag}</span><div className="product-symbol">{p.initials}</div><span className="product-orbit"></span></div><div className="product-info"><small>{p.category}</small><h3>{p.name}</h3><div className="product-bottom"><strong>{p.price} <small>ر.ي</small></strong><span>{p.unit}</span></div><button onClick={() => notify('هذه بطاقة عرض تجريبي، وسيتم ربط الطلبات بالخدمات الخلفية لاحقاً.')}>عرض المنتج <ArrowLeft size={14}/></button></div></article>)}</div><p className="demo-note"><CircleHelp size={14}/> المنتجات والأسعار المعروضة أمثلة توضيحية وليست عروضاً تجارية فعلية.</p></section>
+      <section className="section-wrap public-overview section-block">
+  <div className="section-heading"><div><span className="eyebrow">كيف تعمل المنظومة؟</span><h2>منظومة تدير <em>دورة التجارة.</em></h2></div><p>تبدأ العلاقة من المورد، وتمر بتاجر التجزئة، وتصل إلى العميل ضمن مسارات واضحة ومترابطة.</p></div>
+  <div className="info-grid">
+    <article className="info-card"><span><Warehouse/></span><h3>توريد بالجملة</h3><p>مساحة للموردين لتنظيم المنتجات وإدارة عروض البيع بالكميات واستقبال طلبات تجار التجزئة.</p></article>
+    <article className="info-card"><span><Store/></span><h3>إدارة التجزئة</h3><p>أدوات تساعد المتاجر على تنظيم المشتريات والمخزون والمبيعات وإدارة العلاقة مع العملاء.</p></article>
+    <article className="info-card"><span><ShoppingBag/></span><h3>تجربة العملاء</h3><p>مسار واضح لاستكشاف متاجر التجزئة والتعرف على المنتجات وإدارة الطلبات عبر المتجر.</p></article>
+  </div>
+</section></section>
 
       <section className="section-wrap cta-section"><div className="cta-card"><div><span className="eyebrow eyebrow-light">ابدأ من هنا</span><h2>خلّ تجارتك تتحرك<br/>بخطوة أذكى.</h2><p>اختر دورك واكتشف كيف تساعدك بضاعتي إكس في إدارة تجارتك.</p></div><div className="cta-actions"><button className="button button-white" onClick={() => navigate('wholesale')}>أنا تاجر جملة <ArrowLeft size={16}/></button><button className="button button-outline-white" onClick={() => navigate('retail')}>أنا تاجر تجزئة <ArrowLeft size={16}/></button></div><div className="cta-decoration">BX</div></div></section>
     </main>}
 
-    {view === 'wholesale' && <main className="inner-page section-wrap"><div className="breadcrumb">الرئيسية <ChevronLeft/> سوق الجملة</div><div className="inner-hero"><div><span className="eyebrow">BIDAATI X / WHOLESALE</span><h1>سوق الجملة،<br/><em>فرصتك للتوسع.</em></h1><p>اكتشف منتجات الموردين وأسعار الكميات، وابنِ علاقات توريد أكثر تنظيماً.</p></div><div className="inner-hero-art wholesale-art"><div className="box-shape box-a"></div><div className="box-shape box-b"></div><div className="box-shape box-c"></div></div></div><div className="market-toolbar"><label className="market-search"><Search/><input id="market-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن منتج أو مورد..."/></label><button className="filter-button"><ChevronDown/> جميع التصنيفات</button><button className="filter-button"><ChevronDown/> ترتيب حسب</button></div><div className="market-results"><div><b>منتجات الموردين</b><small>عروض توضيحية للتصميم</small></div><div className="product-grid">{products.filter(p=>p.name.includes(query)||p.category.includes(query)).map(p=><article className="product-card" key={p.name}><div className={`product-visual ${p.color}`}><span className="product-tag">{p.tag}</span><div className="product-symbol">{p.initials}</div><span className="product-orbit"></span></div><div className="product-info"><small>{p.category}</small><h3>{p.name}</h3><div className="product-bottom"><strong>{p.price} <small>ر.ي</small></strong><span>{p.unit}</span></div><button onClick={()=>notify('تفاصيل المنتج ستتوفر عند ربط بيانات الموردين.')}>تفاصيل المنتج <ArrowLeft size={14}/></button></div></article>)}</div></div></main>}
+    {view === 'wholesale' && <main className="inner-page section-wrap"><div className="breadcrumb">الرئيسية <ChevronLeft/> سوق الجملة</div>
+  <div className="inner-hero"><div><span className="eyebrow">BIDAATI X / WHOLESALE</span><h1>سوق الجملة،<br/><em>حلقة وصل للتوريد.</em></h1><p>مساحة رقمية لتنظيم العلاقة التجارية بين الموردين وتجار التجزئة، من عرض المنتجات وشروط البيع إلى الطلبات والفواتير.</p></div><div className="inner-hero-art wholesale-art"><div className="box-shape box-a"></div><div className="box-shape box-b"></div><div className="box-shape box-c"></div></div></div>
+  <section className="info-intro"><span className="eyebrow">عن القسم</span><h2>ماذا يقدم سوق الجملة؟</h2><p>يجمع القسم أدوات البيع بالجملة في مسار منظم يساعد المورد على إدارة نشاطه، ويمنح تاجر التجزئة طريقة أوضح للوصول إلى الموردين وإدارة مشترياته.</p></section>
+  <div className="info-grid">
+    <article className="info-card"><span><Package/></span><h3>إدارة المنتجات والعروض</h3><p>تنظيم بيانات المنتجات والتصنيفات والوحدات وتحديد شروط البيع والكميات المتاحة.</p></article>
+    <article className="info-card"><span><TrendingUp/></span><h3>شرائح أسعار الكميات</h3><p>دعم تسعير الجملة بحسب كمية الشراء لتوضيح السعر المناسب لكل شريحة.</p></article>
+    <article className="info-card"><span><ClipboardList/></span><h3>طلبات وفواتير منظمة</h3><p>متابعة دورة الطلب والفاتورة والتسويات مع وضوح حالة كل عملية تجارية.</p></article>
+    <article className="info-card"><span><Warehouse/></span><h3>المخزون والتوريد</h3><p>تصور موحد لإدارة المخزون والمستودعات وحركات التوريد المرتبطة بالمبيعات.</p></article>
+    <article className="info-card"><span><Users/></span><h3>علاقات الموردين والتجار</h3><p>تنظيم التعاملات بين الموردين وتجار التجزئة ضمن حسابات وصلاحيات محددة.</p></article>
+    <article className="info-card"><span><BarChart3/></span><h3>متابعة الأداء</h3><p>تقارير لمتابعة المبيعات والطلبات والأرصدة واتخاذ قرارات أفضل.</p></article>
+  </div>
+  <div className="info-process"><h2>كيف يستفيد التاجر؟</h2><ol><li><b>استكشاف الموردين:</b> الوصول إلى عروض التوريد المناسبة للنشاط.</li><li><b>مراجعة شروط الشراء:</b> فهم أسعار الكميات والوحدات وشروط الطلب.</li><li><b>إدارة العملية:</b> متابعة الطلب والفاتورة والتسوية ضمن مسار واحد.</li></ol></div>
+  <div className="info-cta"><div><h2>هل أنت تاجر جملة أو تجزئة؟</h2><p>أنشئ حسابك واختر نوع نشاطك للوصول إلى المسار المناسب بعد تفعيل الحساب.</p></div><button className="button button-primary" onClick={() => navigate('register')}>إنشاء حساب <ArrowLeft size={16}/></button></div>
+</main>}
 
-    {view === 'retail' && <main className="inner-page section-wrap"><div className="breadcrumb">الرئيسية <ChevronLeft/> متاجر التجزئة</div><div className="inner-hero retail-inner"><div><span className="eyebrow">BIDAATI X / RETAIL</span><h1>متاجر قريبة،<br/><em>وتجربة أسهل.</em></h1><p>تصفح متاجر التجزئة واكتشف المنتجات التي يقدمها التجار في مكان واحد.</p></div><div className="retail-hero-art"><div className="retail-hero-circle"><Store/></div><span>اكتشف • اختر • اطلب</span></div></div><div className="market-toolbar"><label className="market-search"><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن متجر أو منتج..."/></label><button className="filter-button"><ChevronDown/> جميع التصنيفات</button></div><div className="store-grid">{['متجر البيت العصري','أسواق الوفرة','ركن العناية','متجر الاختيار'].filter(x=>x.includes(query)).map((name,i)=><article className="store-card" key={name}><div className={`store-cover cover-${i+1}`}><span>{['ب','و','ع','خ'][i]}</span></div><div className="store-card-info"><div><b>{name}</b><small>متجر تجزئة · متجر تجريبي</small></div><span className="verified"><ShieldCheck size={15}/> معتمد تجريبياً</span><button onClick={()=>notify('سيتم فتح المتجر بعد ربط كتالوجات التجار.')}>زيارة المتجر <ArrowLeft size={15}/></button></div></article>)}</div></main>}
+    {view === 'retail' && <main className="inner-page section-wrap"><div className="breadcrumb">الرئيسية <ChevronLeft/> متاجر التجزئة</div>
+  <div className="inner-hero retail-inner"><div><span className="eyebrow">BIDAATI X / RETAIL</span><h1>متاجر التجزئة،<br/><em>إدارة متكاملة للبيع.</em></h1><p>منظومة تساعد تاجر التجزئة على إدارة متجره ومشترياته ومخزونه ومبيعاته، وتوفر للعملاء مساراً منظماً للتسوق من المتاجر.</p></div><div className="retail-hero-art"><div className="retail-hero-circle"><Store/></div><span>نظّم • أدر • نمّ</span></div></div>
+  <section className="info-intro"><span className="eyebrow">عن القسم</span><h2>من المشتريات إلى البيع للعميل</h2><p>يربط قسم التجزئة بين احتياجات التاجر التشغيلية وتجربة العميل، مع أدوات تغطي دورة المتجر اليومية وتساعد على وضوح العمليات.</p></section>
+  <div className="info-grid">
+    <article className="info-card"><span><ShoppingCart/></span><h3>الشراء من سوق الجملة</h3><p>الوصول إلى الموردين وإدارة المشتريات وفق احتياجات المتجر وشروط التوريد.</p></article>
+    <article className="info-card"><span><Store/></span><h3>إدارة المتجر</h3><p>تنظيم بيانات المتجر وكتالوج المنتجات والتصنيفات وتجربة عرضها للعملاء.</p></article>
+    <article className="info-card"><span><Boxes/></span><h3>المخزون والمستودعات</h3><p>متابعة الكميات وحركات المخزون وربطها بالمشتريات والمبيعات.</p></article>
+    <article className="info-card"><span><CreditCard/></span><h3>المبيعات ونقاط البيع</h3><p>إدارة عمليات البيع والفواتير والتحصيلات ضمن مسار واضح.</p></article>
+    <article className="info-card"><span><Wallet/></span><h3>الحسابات والتقارير</h3><p>متابعة أرصدة العملاء والموردين ومؤشرات النشاط المالي والتشغيلي.</p></article>
+    <article className="info-card"><span><Users/></span><h3>خدمة العملاء</h3><p>تنظيم طلبات العملاء ومتابعة حالتها وإدارة العلاقة معهم.</p></article>
+  </div>
+  <div className="info-process"><h2>رحلة تاجر التجزئة</h2><ol><li><b>التوريد:</b> تحديد الاحتياجات والشراء من الموردين.</li><li><b>التجهيز:</b> تنظيم المنتجات والمخزون داخل المتجر.</li><li><b>البيع:</b> استقبال طلبات العملاء وإدارة الفواتير والتحصيل.</li><li><b>المراجعة:</b> متابعة التقارير والأرصدة لاتخاذ قرارات تشغيلية.</li></ol></div>
+  <div className="info-cta"><div><h2>ابدأ بإدارة متجرك ضمن المنظومة</h2><p>اختر حساب تاجر التجزئة عند إنشاء الحساب، ثم أكمل متطلبات التفعيل.</p></div><button className="button button-primary" onClick={() => navigate('register')}>إنشاء حساب تاجر <ArrowLeft size={16}/></button></div>
+</main>}
 
-    {view === 'dashboard' && <main className="inner-page section-wrap"><div className="breadcrumb">الرئيسية <ChevronLeft/> مساحة التاجر</div><div className="dashboard-head"><div><span className="eyebrow">MERCHANT WORKSPACE</span><h1>مساحة إدارة <em>تجارتك.</em></h1><p>اختر نوع نشاطك لمعاينة تجربة لوحة التحكم المناسبة.</p></div><span className="prototype-label"><span></span> نموذج واجهة أولي</span></div><div className="role-switch"><button className={activeRole==='wholesale'?'selected':''} onClick={()=>setActiveRole('wholesale')}><Warehouse/> تاجر جملة</button><button className={activeRole==='retail'?'selected':''} onClick={()=>setActiveRole('retail')}><Store/> تاجر تجزئة</button><button className={activeRole==='customer'?'selected':''} onClick={()=>setActiveRole('customer')}><ShoppingBag/> عميل</button></div><div className="workspace"><aside className="workspace-sidebar"><Brand/><small>القائمة الرئيسية</small>{(activeRole==='wholesale'?['نظرة عامة','المنتجات','طلبات التجار','المبيعات والفواتير','المخزون والمستودعات','الموردون','الحسابات والتقارير']:activeRole==='retail'?['نظرة عامة','سوق الموردين','المشتريات','منتجات المتجر','طلبات العملاء','المخزون','المبيعات ونقاط البيع','الحسابات والتقارير']:['نظرة عامة','استكشاف المتاجر','طلباتي','المفضلة','حسابي']).map((x,i)=><div className={i===0?'workspace-menu-item current':'workspace-menu-item'} key={x}>{[<LayoutDashboard/>,<Package/>,<ClipboardList/>,<ShoppingBag/>,<Warehouse/>,<Users/>,<BarChart3/>][i%7]} {x}</div>)}</aside><div className="workspace-main"><div className="workspace-top"><div><small>الثلاثاء، ٢٢ ديسمبر ٢٠٢٦</small><b>مرحباً بك في بضاعتي إكس</b></div><span className="workspace-avatar">م</span></div><div className="workspace-title"><div><h3>{activeRole==='wholesale'?'ملخص نشاط الجملة':activeRole==='retail'?'ملخص نشاط المتجر':'ملخص حسابك'}</h3><small>نظرة عامة على نشاطك</small></div><span className="prototype-label">بيانات تجريبية</span></div><div className="workspace-stats">{(activeRole==='customer'?[['طلباتي','٤','clipboard'],['المفضلة','٨','heart'],['المتاجر','١٢','store']]:[['إجمالي المبيعات','٢٤,٨٥٠','wallet'],['الطلبات','١٢٨','orders'],['المنتجات','٣٤٥','package'],['المخزون','٨٦٪','stock']]).map((x,i)=><div className="workspace-stat" key={x[0]}><span>{i===0?<Wallet/>:i===1?<ClipboardList/>:i===2?<Package/>:<Boxes/>}</span><small>{x[0]}</small><b>{x[1]}</b><em>بيانات للعرض فقط</em></div>)}</div><div className="workspace-lower"><div className="workspace-panel"><b>آخر العمليات</b>{['طلب جديد قيد المراجعة','تحديث بيانات منتج','تم تسجيل فاتورة تجريبية'].map((x,i)=><div className="activity-row" key={x}><span className="activity-dot"></span><div><b>{x}</b><small>منذ {i+1} ساعة</small></div><ChevronLeft/></div>)}</div><div className="workspace-panel quick-panel"><b>اختصارات سريعة</b><button onClick={()=>notify('هذه وظيفة توضيحية للواجهة.') }><Package/> إضافة منتج</button><button onClick={()=>notify('هذه وظيفة توضيحية للواجهة.') }><ClipboardList/> عرض الطلبات</button><button onClick={()=>notify('هذه وظيفة توضيحية للواجهة.') }><BarChart3/> التقارير</button></div></div></div></div></main>}
+    {view === 'dashboard' && <main className="inner-page section-wrap"><div className="breadcrumb">الرئيسية <ChevronLeft/> منظومة الإدارة</div>
+  <div className="inner-hero"><div><span className="eyebrow">BIDAATI X / BUSINESS MANAGEMENT</span><h1>إدارة تجارتك،<br/><em>من مكان واحد.</em></h1><p>تعرف على الأدوات التي تجمع العمليات اليومية للتاجر في منظومة واحدة، دون عرض بيانات تشغيلية قبل تسجيل الدخول.</p></div><div className="inner-hero-art"><div className="retail-hero-circle"><LayoutDashboard/></div></div></div>
+  <section className="info-intro"><span className="eyebrow">قدرات المنظومة</span><h2>أدوات مترابطة لإدارة النشاط</h2><p>تختلف الأدوات المتاحة بحسب نوع الحساب والصلاحيات، وتتكامل لتقليل تشتت البيانات بين الأقسام.</p></section>
+  <div className="info-grid">
+    <article className="info-card"><span><Wallet/></span><h3>النظام المحاسبي</h3><p>متابعة القيود والفواتير والسندات والأرصدة والتقارير المالية.</p></article>
+    <article className="info-card"><span><Boxes/></span><h3>إدارة المخزون</h3><p>تنظيم الأصناف والكميات والمستودعات وحركات الإدخال والإخراج.</p></article>
+    <article className="info-card"><span><Warehouse/></span><h3>الفروع والمستودعات</h3><p>إدارة مواقع النشاط ومتابعة المخزون والعمليات بحسب الفرع.</p></article>
+    <article className="info-card"><span><ClipboardList/></span><h3>الطلبات والفواتير</h3><p>ربط الطلبات بالفواتير وحالات السداد والتسويات.</p></article>
+    <article className="info-card"><span><ShieldCheck/></span><h3>الصلاحيات وسجل العمليات</h3><p>تحديد صلاحيات المستخدمين وتوثيق الإجراءات المهمة داخل النشاط.</p></article>
+    <article className="info-card"><span><BarChart3/></span><h3>التقارير ومؤشرات الأداء</h3><p>قراءة أداء المبيعات والمشتريات والمخزون والنتائج المالية.</p></article>
+  </div>
+  <div className="info-cta"><div><h2>مساحة العمل تبدأ بعد تسجيل الدخول</h2><p>أنشئ حساباً مناسباً لنشاطك، وسيتم عرض الأدوات والصلاحيات المرتبطة بنوع حسابك.</p></div><button className="button button-primary" onClick={() => navigate('login')}>تسجيل الدخول <ArrowLeft size={16}/></button></div>
+</main>}
 
     {view === 'about' && <main className="inner-page section-wrap"><div className="breadcrumb">الرئيسية <ChevronLeft/> عن المنصة</div><div className="about-hero"><span className="eyebrow">ABOUT BIDAATI X</span><h1>نربط أطراف التجارة،<br/><em>ونبسط تفاصيلها.</em></h1><p>بضاعتي إكس تصور لمنظومة رقمية تجعل العلاقة بين المورد والتاجر والعميل أكثر وضوحاً وترابطاً، وتمنح كل نشاط أدوات تناسب طريقة عمله.</p></div><div className="about-values"><div><Globe2/><b>منظومة مترابطة</b><p>مسارات واضحة لكل طرف في دورة التجارة.</p></div><div><ShieldCheck/><b>ثقة ووضوح</b><p>صلاحيات وعمليات منظمة وقابلة للتتبع.</p></div><div><Zap/><b>تقنية عملية</b><p>أدوات تساعد على اتخاذ قرارات أفضل.</p></div></div></main>}
 
-    <footer className="site-footer"><div className="section-wrap footer-main"><div className="footer-brand"><Brand light/><p>منظومة واحدة تربط الجملة والتجزئة والعملاء، وتمنح تجارتك مساحة للنمو.</p></div><div><b>استكشف</b><button onClick={()=>navigate('wholesale')}>سوق الجملة</button><button onClick={()=>navigate('retail')}>متاجر التجزئة</button><button onClick={()=>navigate('dashboard')}>مساحة التاجر</button></div><div><b>عن بضاعتي إكس</b><button onClick={()=>navigate('about')}>عن المنصة</button><button onClick={()=>notify('سيتم توفير مركز المساعدة لاحقاً.')}>مركز المساعدة</button><button onClick={()=>notify('سيتم نشر السياسات قبل الإطلاق.')}>الخصوصية والاستخدام</button></div><div className="footer-contact"><b>ابدأ رحلتك التجارية</b><p>اختر المسار الذي يناسب نشاطك.</p><button className="button button-primary" onClick={()=>navigate('dashboard')}>استكشف المنصة <ArrowLeft size={15}/></button></div></div><div className="section-wrap footer-bottom"><span>© 2026 BIDAATI X. جميع الحقوق محفوظة.</span><span>صُممت لتجارتك، من البداية إلى التوسع.</span></div></footer>
+    <footer className="site-footer"><div className="section-wrap footer-main"><div className="footer-brand"><Brand light/><p>منظومة واحدة تربط الجملة والتجزئة والعملاء، وتمنح تجارتك مساحة للنمو.</p></div><div><b>استكشف</b><button onClick={()=>navigate('wholesale')}>سوق الجملة</button><button onClick={()=>navigate('retail')}>متاجر التجزئة</button><button onClick={()=>navigate('dashboard')}>منظومة الإدارة</button></div><div><b>عن بضاعتي إكس</b><button onClick={()=>navigate('about')}>عن المنصة</button><button onClick={()=>notify('سيتم توفير مركز المساعدة لاحقاً.')}>مركز المساعدة</button><button onClick={()=>notify('سيتم نشر السياسات قبل الإطلاق.')}>الخصوصية والاستخدام</button></div><div className="footer-contact"><b>ابدأ رحلتك التجارية</b><p>اختر المسار الذي يناسب نشاطك.</p><button className="button button-primary" onClick={()=>navigate('dashboard')}>تعرّف على المنظومة <ArrowLeft size={15}/></button></div></div><div className="section-wrap footer-bottom"><span>© 2026 BIDAATI X. جميع الحقوق محفوظة.</span><span>صُممت لتجارتك، من البداية إلى التوسع.</span></div></footer>
     {notice && <div className="toast"><Check size={17}/>{notice}</div>}
   </div>;
 }
