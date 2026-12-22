@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lu
 
 type LoginPageProps = {
   onBack: () => void;
+  onRegister: () => void;
   onSubmit: () => void;
 };
 
@@ -96,7 +97,7 @@ export default function LoginPage({ onBack, onSubmit }: LoginPageProps) {
           </form>
 
           <div className="auth-divider"><span>الدخول إلى حسابك</span></div>
-          <p className="auth-register">ليس لديك حساب؟ <button type="button" onClick={() => setError('سيتم فتح تسجيل التاجر بعد تجهيز نموذج التسجيل.')}>إنشاء حساب تاجر</button></p>
+          <p className="auth-register">ليس لديك حساب؟ <button type="button" onClick={onRegister}>إنشاء حساب جديد</button></p>
           <p className="auth-legal">بمتابعة الدخول، فإنك تقر بالالتزام بسياسات المنصة وشروط الاستخدام.</p>
         </div>
       </section>
